@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Papa’ya">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Papa’ya</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>html,body{margin:0;height:100%;background:#fff6ec}body{box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}#app{height:100%}a{color:#9c3516}</style>
+</head><body><div id="app"></div>
+<template id="t-Willkommen"><div style="width: 100%; max-width: 600px; margin: 0 auto; height: 100%; box-sizing: border-box; overflow-y: auto; padding: 36px 28px 28px; display: flex; flex-direction: column; align-items: center; gap: 18px; background: #fff6ec; color: #2c2420; font-family: 'Nunito Sans', sans-serif; text-align: center">
+<svg viewBox="0 0 334 320" width="334" height="320" role="img" aria-label="Aquarell einer aufgeschnittenen Papaya" style="flex-shrink: 0">
+<defs><filter id="aq" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#aq)">
+<circle cx="92" cy="90" r="70" fill="#f6b98b" opacity="0.28"/>
+<circle cx="262" cy="238" r="62" fill="#a9bf7c" opacity="0.28"/>
+<g transform="rotate(22 167 162)">
+<path d="M167 22 C204 24 214 80 244 134 C282 204 252 298 167 298 C82 298 52 204 90 134 C120 80 130 24 167 22Z" fill="#8fa84e" opacity="0.85"/>
+<path d="M167 34 C198 38 206 90 234 142 C268 206 240 284 167 284 C94 284 66 206 100 142 C128 90 136 38 167 34Z" fill="#f6c453" opacity="0.9"/>
+<path d="M167 52 C192 58 198 104 222 152 C250 210 226 270 167 270 C108 270 84 210 112 152 C136 104 142 58 167 52Z" fill="#ee7b3a" opacity="0.85"/>
+<ellipse cx="167" cy="194" rx="38" ry="58" fill="#c94f22" opacity="0.75"/>
+<g fill="#33251f" opacity="0.9"><circle cx="156" cy="162" r="8"/><circle cx="178" cy="170" r="9"/><circle cx="162" cy="184" r="9"/><circle cx="184" cy="192" r="8"/><circle cx="150" cy="204" r="8"/><circle cx="170" cy="208" r="10"/><circle cx="158" cy="228" r="8"/><circle cx="180" cy="228" r="7"/></g>
+<ellipse cx="128" cy="170" rx="11" ry="34" fill="#ffe2b8" opacity="0.6" transform="rotate(14 128 170)"/>
+</g>
+</g>
+</svg>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-size: 52px; line-height: 1; color: #b23f1c">Papa’ya</h1>
+<p style="margin: 0; font-family: Fraunces, serif; font-style: italic; font-size: 21px">Sag Ja zum Papawerden.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5d5048">Verstehen, was passiert. Wissen, was du tun kannst. In zwei Minuten am Tag.</p>
+<label style="align-self: stretch; display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 14px; font-weight: 800">Errechneter Geburtstermin
+<input type="date" value="{{ date }}" onChange="{{ setDate }}" style="height: 52px; box-sizing: border-box; border: 2px solid #e8c9b0; border-radius: 16px; padding: 0 16px; font-family: inherit; font-size: 16px; background: #ffffff; color: #2c2420"></label>
+<div style="font-size: 15px; font-weight: 600; min-height: 22px">{{ info }}</div>
+<a href="#Main" style="align-self: stretch; display: flex; justify-content: center; align-items: center; min-height: 56px; flex-shrink: 0; border-radius: 28px; background: #b23f1c; color: #ffffff; font-size: 18px; font-weight: 800; text-decoration: none">Ja, los geht’s</a>
+</div></template>
+<template id="t-Main"><div style="position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; background: #fff6ec; color: #2c2420; font-family: 'Nunito Sans', sans-serif">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 110px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="font-family: Fraunces, serif; font-size: 24px; font-weight: 700; color: #b23f1c">Papa’ya</div>
+<a href="#Notfall" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #9d2f20; color: #ffffff; font-size: 14px; font-weight: 800; text-decoration: none">Sofort anrufen</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; flex-shrink: 0">
+<div data-for="weeks" data-as="w" style="display:contents"><button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.active }}" style="height: 48px; border: 0; border-radius: 16px; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; background: {{ w.bg }}; color: {{ w.fg }}">{{ w.n }}</button></div>
+</div>
+<div style="background: #ffffff; border-radius: 28px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0">
+<svg viewBox="0 0 310 180" width="310" height="180" role="img" aria-label="Aquarell: {{ fruit }}">
+<defs><filter id="aqm" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#aqm)">
+<circle cx="70" cy="66" r="52" fill="#f6b98b" opacity="0.22"/><circle cx="246" cy="118" r="50" fill="#a9bf7c" opacity="0.22"/>
+<g data-if="is36"><ellipse cx="155" cy="96" rx="92" ry="66" fill="#e6cf5c" opacity="0.75"/><ellipse cx="166" cy="106" rx="72" ry="50" fill="#b9c96a" opacity="0.5"/><ellipse cx="124" cy="70" rx="26" ry="14" fill="#fff6cf" opacity="0.8"/><path d="M158 34 q4 -16 22 -18" stroke="#6f8a4c" stroke-width="8" fill="none"/></g>
+<g data-if="is37"><path d="M150 168 C60 120 80 20 138 38 C150 0 210 14 204 46 C262 52 236 140 164 168Z" fill="#5f8a45" opacity="0.8"/><path d="M155 170 C150 120 140 80 118 56 M156 130 C172 100 186 84 208 70" stroke="#f3e9d2" stroke-width="10" fill="none"/></g>
+<g data-if="is38"><path d="M40 148 L160 88" stroke="#f1ead6" stroke-width="40" fill="none"/><path d="M40 148 L160 88" stroke="#c9d69a" stroke-width="16" fill="none" opacity="0.6"/><path d="M150 94 Q220 50 278 20 M152 96 Q230 76 288 72 M146 90 Q190 40 214 14" stroke="#4f7a45" stroke-width="22" fill="none" opacity="0.85"/></g>
+<g data-if="is39"><ellipse cx="155" cy="94" rx="102" ry="72" fill="#4f7d46" opacity="0.85"/><path d="M110 30 Q84 94 112 160 M155 22 Q134 94 156 168 M200 30 Q228 94 198 160" stroke="#2f5a33" stroke-width="14" fill="none" opacity="0.7"/><ellipse cx="120" cy="60" rx="20" ry="11" fill="#cfe3a8" opacity="0.7"/></g>
+<g data-if="is40"><ellipse cx="112" cy="104" rx="52" ry="64" fill="#e8772e" opacity="0.8"/><ellipse cx="200" cy="104" rx="52" ry="64" fill="#e8772e" opacity="0.8"/><ellipse cx="156" cy="104" rx="56" ry="68" fill="#f09440" opacity="0.85"/><path d="M154 40 q0 -22 20 -28" stroke="#6f7d3c" stroke-width="12" fill="none"/></g>
+</g>
+</svg>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-size: 27px; line-height: 1.2; text-align: center">{{ headline }}</h1>
+<div style="font-size: 15px; color: #5d5048">{{ size }}</div>
+<div role="img" aria-label="Fortschritt: Woche {{ week }} von 40" style="align-self: stretch; height: 10px; margin-top: 8px; border-radius: 5px; background: #f3e1d0"><div style="height: 10px; border-radius: 5px; background: #b23f1c; width: {{ progress }}"></div></div>
+<div style="font-size: 13px; color: #5d5048">Woche {{ week }} von 40</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #f3e1d0; border-radius: 26px; padding: 4px; flex-shrink: 0">
+<div data-for="tabs" data-as="t" style="display:contents"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.active }}" style="height: 44px; border: 0; border-radius: 22px; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; background: {{ t.bg }}; color: #2c2420">{{ t.label }}</button></div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55">{{ text }}</p>
+<div style="background: #25463f; color: #ffffff; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 19px">Dein Ja diese Woche</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{ task }}</p>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 800"><input type="checkbox" checked="{{ done }}" onChange="{{ toggle }}" style="width: 22px; height: 22px; accent-color: #ee7b3a">{{ doneLabel }}</label>
+</div>
+<a href="#Papierkram" style="display: block; flex-shrink: 0; background: #f8c9a6; color: #2c2420; border-radius: 22px; padding: 16px; font-weight: 800; text-decoration: none">Papierkram-Helfer: Elternzeit und Elterngeld</a>
+<a href="#Feedback" style="display: block; flex-shrink: 0; border: 2px solid #b23f1c; color: #9c3516; border-radius: 22px; padding: 14px 16px; font-weight: 800; text-decoration: none">Feedback geben: Was fehlt dir?</a>
+</div>
+<nav aria-label="Hauptnavigation" style="position: absolute; left: 14px; right: 14px; bottom: 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 6px; border-radius: 34px; background: #ffffff; box-shadow: 0 10px 30px rgba(84, 42, 20, 0.22); font-size: 11px">
+<a href="#Main" aria-current="page" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 800; color: #9c3516; background: #fde3d1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woche</a>
+<a href="#Verstehen" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20z"/></svg>Verstehen</a>
+<a href="#Geburt" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 14s1 1.5 3 1.5 3-1.5 3-1.5M9 9.5h.01M15 9.5h.01M12 3c2 0 2.5 2.5.5 2.8"/></svg>Geburt</a>
+<a href="#Termine" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Termine</a>
+<a href="#Listen" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Listen</a>
+</nav>
+</div></template>
+<template id="t-Verstehen"><div style="position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; background: #fff6ec; color: #2c2420; font-family: 'Nunito Sans', sans-serif">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 110px; display: flex; flex-direction: column; gap: 12px">
+<a href="#Notfall" style="align-self: flex-end; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #9d2f20; color: #ffffff; font-size: 14px; font-weight: 800; text-decoration: none">Sofort anrufen</a>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-size: 32px; line-height: 1.15">Sie verstehen</h1>
+<p style="margin: 0; font-size: 16px; color: #5d5048">Was ist gerade los? Tipp eine Situation an.</p>
+<div data-for="cards" data-as="c" style="display:contents">
+<div style="background: #ffffff; border-radius: 22px; flex-shrink: 0">
+<button type="button" onClick="{{ c.pick }}" aria-expanded="{{ c.open }}" style="width: 100%; min-height: 64px; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 0; background: transparent; text-align: left; font-family: Fraunces, serif; font-size: 18px; color: #2c2420; cursor: pointer"><span style="width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%; background: {{ c.dot }}"></span>{{ c.title }}</button>
+<div data-if="c.open" style="display:contents">
+<div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5">
+<div>{{ c.why }}</div>
+<div style="background: #e7efe2; border-radius: 14px; padding: 12px"><strong>Das hilft oft:</strong> {{ c.yes }}</div>
+<div style="background: #fbe4d8; border-radius: 14px; padding: 12px"><strong>Lieber nicht:</strong> {{ c.no }}</div>
+</div>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5d5048">Ist sie über längere Zeit sehr niedergeschlagen oder ängstlich, sprecht mit Hebamme oder Frauenärztin. Auch dir darf es zu viel werden: Rede mit jemandem darüber.</p>
+</div>
+<nav aria-label="Hauptnavigation" style="position: absolute; left: 14px; right: 14px; bottom: 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 6px; border-radius: 34px; background: #ffffff; box-shadow: 0 10px 30px rgba(84, 42, 20, 0.22); font-size: 11px">
+<a href="#Main" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woche</a>
+<a href="#Verstehen" aria-current="page" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 800; color: #9c3516; background: #fde3d1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20z"/></svg>Verstehen</a>
+<a href="#Geburt" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 14s1 1.5 3 1.5 3-1.5 3-1.5M9 9.5h.01M15 9.5h.01M12 3c2 0 2.5 2.5.5 2.8"/></svg>Geburt</a>
+<a href="#Termine" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Termine</a>
+<a href="#Listen" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Listen</a>
+</nav>
+</div></template>
+<template id="t-Geburt"><div style="position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; background: #fff6ec; color: #2c2420; font-family: 'Nunito Sans', sans-serif">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 110px; display: flex; flex-direction: column; gap: 12px">
+<a href="#Notfall" style="align-self: flex-end; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #9d2f20; color: #ffffff; font-size: 14px; font-weight: 800; text-decoration: none">Sofort anrufen</a>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-size: 32px; line-height: 1.15">Der große Tag</h1>
+<p style="margin: 0; font-size: 16px; color: #5d5048">Jede Geburt läuft anders. Das ist der grobe Weg.</p>
+<div data-for="steps" data-as="s" style="display:contents">
+<div style="background: #ffffff; border-radius: 22px; padding: 16px; display: flex; gap: 14px">
+<div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #f8c9a6; font-weight: 800">{{ s.n }}</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 19px">{{ s.title }}</h2>
+<div>{{ s.what }}</div>
+<div style="color: #25463f"><strong>Dein Part:</strong> {{ s.you }}</div>
+</div>
+</div>
+</div>
+</div>
+<nav aria-label="Hauptnavigation" style="position: absolute; left: 14px; right: 14px; bottom: 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 6px; border-radius: 34px; background: #ffffff; box-shadow: 0 10px 30px rgba(84, 42, 20, 0.22); font-size: 11px">
+<a href="#Main" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woche</a>
+<a href="#Verstehen" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20z"/></svg>Verstehen</a>
+<a href="#Geburt" aria-current="page" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 800; color: #9c3516; background: #fde3d1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 14s1 1.5 3 1.5 3-1.5 3-1.5M9 9.5h.01M15 9.5h.01M12 3c2 0 2.5 2.5.5 2.8"/></svg>Geburt</a>
+<a href="#Termine" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Termine</a>
+<a href="#Listen" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Listen</a>
+</nav>
+</div></template>
+<template id="t-Termine"><div style="position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; background: #fff6ec; color: #2c2420; font-family: 'Nunito Sans', sans-serif">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 110px; display: flex; flex-direction: column; gap: 12px">
+<a href="#Notfall" style="align-self: flex-end; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #9d2f20; color: #ffffff; font-size: 14px; font-weight: 800; text-decoration: none">Sofort anrufen</a>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-size: 32px; line-height: 1.15">Termine verstehen</h1>
+<p style="margin: 0; font-size: 16px; color: #5d5048">Was passiert, warum, und was du fragen kannst.</p>
+<div data-for="items" data-as="t" style="display:contents">
+<div style="background: #ffffff; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5">
+<div style="align-self: flex-start; background: #f8c9a6; border-radius: 12px; padding: 2px 10px; font-size: 13px; font-weight: 800">{{ t.when }}</div>
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 19px">{{ t.title }}</h2>
+<div>{{ t.why }}</div>
+<div style="color: #25463f"><strong>Frag:</strong> {{ t.ask }}</div>
+</div>
+</div>
+</div>
+<nav aria-label="Hauptnavigation" style="position: absolute; left: 14px; right: 14px; bottom: 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 6px; border-radius: 34px; background: #ffffff; box-shadow: 0 10px 30px rgba(84, 42, 20, 0.22); font-size: 11px">
+<a href="#Main" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woche</a>
+<a href="#Verstehen" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20z"/></svg>Verstehen</a>
+<a href="#Geburt" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 14s1 1.5 3 1.5 3-1.5 3-1.5M9 9.5h.01M15 9.5h.01M12 3c2 0 2.5 2.5.5 2.8"/></svg>Geburt</a>
+<a href="#Termine" aria-current="page" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 800; color: #9c3516; background: #fde3d1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Termine</a>
+<a href="#Listen" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Listen</a>
+</nav>
+</div></template>
+<template id="t-Listen"><div style="position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; background: #fff6ec; color: #2c2420; font-family: 'Nunito Sans', sans-serif">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 110px; display: flex; flex-direction: column; gap: 12px">
+<a href="#Notfall" style="align-self: flex-end; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #9d2f20; color: #ffffff; font-size: 14px; font-weight: 800; text-decoration: none">Sofort anrufen</a>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-size: 32px; line-height: 1.15">Checklisten</h1>
+<div style="font-size: 16px; font-weight: 800">{{ status }}</div>
+<div aria-hidden="true" style="height: 12px; flex-shrink: 0; border-radius: 6px; background: #f3e1d0"><div style="height: 12px; border-radius: 6px; background: #b23f1c; width: {{ progress }}"></div></div>
+<a href="#Papierkram" style="display: block; flex-shrink: 0; background: #f8c9a6; color: #2c2420; border-radius: 22px; padding: 16px; font-weight: 800; text-decoration: none">Papierkram-Helfer: Elternzeit und Elterngeld</a>
+<a href="#Feedback" style="display: block; flex-shrink: 0; border: 2px solid #b23f1c; color: #9c3516; border-radius: 22px; padding: 14px 16px; font-weight: 800; text-decoration: none">Feedback geben: Was fehlt dir?</a>
+<div data-for="groups" data-as="group" style="display:contents">
+<div style="background: #ffffff; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 19px">{{ group.name }}</h2>
+<div data-for="group.items" data-as="item" style="display:contents">
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px"><input type="checkbox" checked="{{ item.done }}" onChange="{{ item.toggle }}" style="width: 22px; height: 22px; flex-shrink: 0; accent-color: #b23f1c">{{ item.text }}</label>
+</div>
+</div>
+</div>
+</div>
+<nav aria-label="Hauptnavigation" style="position: absolute; left: 14px; right: 14px; bottom: 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 6px; border-radius: 34px; background: #ffffff; box-shadow: 0 10px 30px rgba(84, 42, 20, 0.22); font-size: 11px">
+<a href="#Main" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woche</a>
+<a href="#Verstehen" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20z"/></svg>Verstehen</a>
+<a href="#Geburt" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 14s1 1.5 3 1.5 3-1.5 3-1.5M9 9.5h.01M15 9.5h.01M12 3c2 0 2.5 2.5.5 2.8"/></svg>Geburt</a>
+<a href="#Termine" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 600; color: #5d5048"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Termine</a>
+<a href="#Listen" aria-current="page" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; height: 56px; border-radius: 28px; text-decoration: none; font-weight: 800; color: #9c3516; background: #fde3d1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Listen</a>
+</nav>
+</div></template>
+<template id="t-Papierkram"><div style="width: 100%; max-width: 600px; margin: 0 auto; height: 100%; box-sizing: border-box; overflow-y: auto; padding: 16px 20px 32px; display: flex; flex-direction: column; gap: 12px; background: #fff6ec; color: #2c2420; font-family: 'Nunito Sans', sans-serif; font-size: 15px; line-height: 1.5">
+<a href="#Listen" style="align-self: flex-start; display: flex; align-items: center; min-height: 44px; font-weight: 800">Zurück</a>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-size: 32px; line-height: 1.15">Papierkram</h1>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 800">Euer Bundesland
+<select value="{{ land }}" onChange="{{ setLand }}" style="height: 48px; border: 2px solid #e8c9b0; border-radius: 14px; background: #ffffff; padding: 0 12px; font-family: inherit; font-size: 16px"><option value="">Bitte wählen</option><option value="Baden-Württemberg">Baden-Württemberg</option><option value="Bayern">Bayern</option><option value="Berlin">Berlin</option><option value="Brandenburg">Brandenburg</option><option value="Bremen">Bremen</option><option value="Hamburg">Hamburg</option><option value="Hessen">Hessen</option><option value="Mecklenburg-Vorpommern">Mecklenburg-Vorpommern</option><option value="Niedersachsen">Niedersachsen</option><option value="Nordrhein-Westfalen">Nordrhein-Westfalen</option><option value="Rheinland-Pfalz">Rheinland-Pfalz</option><option value="Saarland">Saarland</option><option value="Sachsen">Sachsen</option><option value="Sachsen-Anhalt">Sachsen-Anhalt</option><option value="Schleswig-Holstein">Schleswig-Holstein</option><option value="Thüringen">Thüringen</option></select></label>
+<div style="background: #e7efe2; border-radius: 18px; padding: 14px 16px">{{ portal }}</div>
+<div style="background: #ffffff; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 20px">Elternzeit-Schreiben</h2>
+<label style="display: flex; flex-direction: column; gap: 4px">Dein Name<input type="text" value="{{ name }}" onChange="{{ setName }}" style="height: 44px; box-sizing: border-box; border: 2px solid #e8c9b0; border-radius: 12px; padding: 0 12px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Errechneter Geburtstermin<input type="date" value="{{ date }}" onChange="{{ setDate }}" style="height: 44px; box-sizing: border-box; border: 2px solid #e8c9b0; border-radius: 12px; padding: 0 12px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px">Wie viele Monate am Stück?<input type="number" min="1" max="24" value="{{ months }}" onChange="{{ setMonths }}" style="height: 44px; box-sizing: border-box; border: 2px solid #e8c9b0; border-radius: 12px; padding: 0 12px; font-size: 16px"></label>
+<div data-if="late" style="display:contents"><div style="background: #fbe4d8; border-radius: 12px; padding: 12px">Bis zum Termin sind es weniger als 7 Wochen. Der Entwurf nennt deshalb den frühesten regulären Beginn: {{ start }}.</div></div>
+<label style="display: flex; flex-direction: column; gap: 4px">Dein Entwurf<textarea readonly value="{{ letter }}" style="height: 260px; box-sizing: border-box; border: 2px solid #e8c9b0; border-radius: 12px; padding: 12px; font-family: inherit; font-size: 14px; line-height: 1.45"></textarea></label>
+<div style="font-size: 14px; color: #5d5048">Per E-Mail oder Brief an den Arbeitgeber. Prüf den Text vor dem Senden. Deine Eingaben werden nicht gespeichert.</div>
+</div>
+<div style="background: #ffffff; border-radius: 22px; padding: 16px; flex-shrink: 0">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 20px">Nach der Geburt</h2>
+<ol style="margin: 8px 0 0; padding-left: 20px">
+<li><strong>Standesamt:</strong> Geburt innerhalb einer Woche anzeigen, oft hilft die Klinik.</li>
+<li><strong>Krankenkasse:</strong> Kind anmelden.</li>
+<li><strong>Kindergeld:</strong> bei der Familienkasse beantragen.</li>
+<li><strong>Elterngeld:</strong> bald beantragen, rückwirkend gibt es nur drei Lebensmonate.</li>
+</ol>
+</div>
+<div style="background: #ffffff; border-radius: 22px; padding: 16px; flex-shrink: 0">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 20px">Für das Elterngeld sammeln</h2>
+<ul style="margin: 8px 0 0; padding-left: 20px">
+<li>Geburtsurkunde für das Elterngeld</li>
+<li>Ausweise beider Eltern</li>
+<li>Einkommensnachweise, bei Angestellten meist 12 Monate</li>
+<li>Bei Selbstständigen: letzter Steuerbescheid</li>
+<li>Nachweis zum Mutterschaftsgeld</li>
+</ul>
+</div>
+</div></template>
+<template id="t-Feedback"><div style="width: 100%; max-width: 600px; margin: 0 auto; height: 100%; box-sizing: border-box; overflow-y: auto; padding: 16px 20px 32px; display: flex; flex-direction: column; gap: 16px; background: #fff6ec; color: #2c2420; font-family: 'Nunito Sans', sans-serif; font-size: 15px; line-height: 1.5">
+<a href="#Main" style="align-self: flex-start; display: flex; align-items: center; min-height: 44px; font-weight: 800">Zurück</a>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-size: 32px; line-height: 1.15">Sag’s uns, Papa</h1>
+<p style="margin: 0">Was hilft dir, was fehlt? Jede Rückmeldung macht Papa’ya besser.</p>
+<div style="font-weight: 800">Wie hilfreich ist die App für dich?</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div data-for="ratings" data-as="r" style="display:contents"><button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.active }}" style="min-height: 52px; border: 2px solid #b23f1c; border-radius: 18px; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.label }}</button></div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 800">Worum geht es?
+<select value="{{ topic }}" onChange="{{ setTopic }}" style="height: 48px; border: 2px solid #e8c9b0; border-radius: 14px; background: #ffffff; padding: 0 12px; font-family: inherit; font-size: 16px"><option value="Idee">Idee</option><option value="Fehlt etwas">Mir fehlt etwas</option><option value="Inhalt stimmt nicht">Ein Inhalt stimmt nicht</option><option value="Technisches Problem">Etwas funktioniert nicht</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 800">Deine Nachricht
+<textarea value="{{ text }}" onChange="{{ setText }}" style="height: 160px; box-sizing: border-box; border: 2px solid #e8c9b0; border-radius: 14px; padding: 12px; font-family: inherit; font-size: 16px; font-weight: 400"></textarea></label>
+<div style="font-size: 14px; color: #5d5048">Bitte schreib keine Gesundheitsdaten oder Namen hinein.</div>
+<a href="{{ mail }}" style="display: flex; justify-content: center; align-items: center; min-height: 56px; flex-shrink: 0; border-radius: 28px; background: #b23f1c; color: #ffffff; font-size: 17px; font-weight: 800; text-decoration: none">Per E-Mail senden</a>
+</div></template>
+<template id="t-Notfall"><div style="width: 100%; max-width: 600px; margin: 0 auto; height: 100%; box-sizing: border-box; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; background: #fff6ec; color: #2c2420; font-family: 'Nunito Sans', sans-serif">
+<a href="#Main" style="display: flex; align-items: center; min-height: 44px; font-size: 15px">Zurück</a>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-size: 30px; line-height: 1.15">Nicht abwarten: Kreißsaal anrufen</h1>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.6">
+<li>Fruchtwasser geht ab</li>
+<li>Blutung</li>
+<li>Das Kind bewegt sich weniger oder anders als sonst</li>
+<li>Regelmäßige Wehen vor Woche 37+0</li>
+<li>Ab 37+0: regelmäßige Wehen, etwa alle 5 Minuten</li>
+<li>Starke oder anhaltende Bauchschmerzen</li>
+<li>Starke Kopfschmerzen, Sehstörungen oder Oberbauchschmerzen</li>
+<li>Fieber</li>
+</ul>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Bei Blasensprung: Wenn unklar ist, ob der Kopf fest im Becken sitzt, soll sie liegen. Ruft die 112.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Auch wenn etwas nicht auf der Liste steht und euch Sorgen macht: anrufen.</p>
+<a href="tel:112" style="display: flex; justify-content: center; align-items: center; min-height: 56px; border-radius: 28px; background: #9d2f20; color: #ffffff; font-size: 18px; font-weight: 700; text-decoration: none">Notruf 112</a>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 800">Nummer eures Kreißsaals<input type="tel" value="{{ number }}" onChange="{{ setNumber }}" style="height: 52px; box-sizing: border-box; border: 2px solid #9d2f20; border-radius: 16px; padding: 0 16px; font-size: 18px"></label><div data-if="number" style="display:contents"><a href="{{ tel }}" style="display: flex; flex-shrink: 0; justify-content: center; align-items: center; min-height: 56px; border-radius: 28px; background: #9d2f20; color: #ffffff; font-size: 18px; font-weight: 800; text-decoration: none">Kreißsaal anrufen</a></div>
+</div></template>
+<script>
+const CODES={"Willkommen": "\nclass Component extends DCLogic {\nstate = { date: '' };\nrenderVals() {\nconst date = this.state.date;\nlet info = '';\nif (date) {\nconst now = new Date();\nconst left = Math.round((Date.parse(date) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);\nconst week = Math.floor((280 - left) / 7) + 1;\ninfo = (week < 1 || week > 43) ? 'Bitte prüf das Datum.' : 'Ihr seid in Woche ' + week + (left > 0 ? ', noch ' + left + ' Tage.' : '.');\n}\nreturn { date, info, setDate: (e) => this.setState({ date: e.target.value }) };\n}\n}\n", "Main": "\nclass Component extends DCLogic {\nstate = { week: 36, tab: 0, done: {} };\nrenderVals() {\nconst data = {\n36: ['Honigmelone', 'So groß wie eine Honigmelone', 'etwa 46 cm, rund 2,6 kg', ['Euer Kind legt Fettpolster an, die Lunge ist fast reif. Viele Babys liegen jetzt mit dem Kopf nach unten.', 'Druck auf Blase und Becken, unruhiger Schlaf und gelegentliche Übungswehen sind häufig.', 'Jetzt zählt Vorbereitung: Tasche, Weg zur Klinik, Telefonnummern.'], 'Fahr den Weg zur Klinik einmal ab. Wo parkst du nachts, welcher Eingang ist offen?'],\n37: ['Mangold', 'So lang wie eine Staude Mangold', 'etwa 48 cm, rund 2,9 kg', ['Ab 37+0 gilt euer Kind als reif geboren. Es übt Saugen und Atembewegungen.', 'Der Bauch kann tiefer rutschen. Atmen fällt dann oft leichter, Laufen schwerer.', 'Ab jetzt kann es jederzeit losgehen. Halte dein Handy geladen und erreichbar.'], 'Koch zwei Portionen auf Vorrat und frier sie für das Wochenbett ein.'],\n38: ['Lauch', 'So lang wie eine Stange Lauch', 'etwa 49 cm, rund 3,1 kg', ['Das Kind nimmt weiter zu. Im Bauch wird es eng, Bewegungen fühlen sich anders an, sollten aber nicht deutlich weniger werden.', 'Ungeduld und Erschöpfung wechseln sich oft ab.', 'Du kannst Nachfragen von Familie und Freunden abfangen.'], 'Schreib der Familie, dass ihr euch meldet, sobald es Neues gibt.'],\n39: ['Wassermelone', 'So schwer wie eine kleine Wassermelone', 'etwa 50 cm, rund 3,3 kg', ['Euer Kind ist bereit. Den Start der Geburt bestimmt niemand nach Kalender.', 'Jedes Ziehen wird geprüft: Ist es das jetzt? Das kostet Nerven.', 'Ruhe ausstrahlen hilft. Du musst nicht alles wissen.'], 'Lest zusammen eure Wünsche für die Geburt noch einmal durch.'],\n40: ['Kürbis', 'So schwer wie ein Kürbis', 'etwa 51 cm, rund 3,5 kg', ['Der errechnete Termin ist ein Richtwert. Viele Kinder kommen davor oder danach.', 'Warten ist anstrengend. Die Kontrollen werden jetzt dichter.', 'Lenk sie ab, ohne Druck zu machen.'], 'Plant etwas Kleines für heute: Spaziergang, Film, Lieblingsessen.']\n};\nconst { week, tab, done } = this.state;\nconst d = data[week];\nconst out = { week, fruit: d[0], headline: d[1], size: d[2], text: d[3][tab], task: d[4], progress: (week / 40 * 100) + '%',\ndone: !!done[week], doneLabel: done[week] ? 'Stark, erledigt!' : 'Mach ich',\ntoggle: () => this.setState({ done: { ...done, [week]: !done[week] } }),\nweeks: [36, 37, 38, 39, 40].map((n) => ({ n, active: n === week, bg: n === week ? '#b23f1c' : '#ffffff', fg: n === week ? '#ffffff' : '#2c2420', pick: () => this.setState({ week: n }) })),\ntabs: ['Baby', 'Sie', 'Du'].map((label, i) => ({ label, active: i === tab, bg: i === tab ? '#ffffff' : 'transparent', pick: () => this.setState({ tab: i }) })) };\n[36, 37, 38, 39, 40].forEach((n) => { out['is' + n] = n === week; });\nreturn out;\n}\n}\n", "Verstehen": "\nclass Component extends DCLogic {\nstate = { open: 0 };\nrenderVals() {\nconst list = [\n['#ee7b3a', 'Sie ist schnell gereizt', 'Der Bauch drückt, Schlaf erholt kaum, dazu Hormone und Gedanken an die Geburt.', 'Frag: „Zuhören, abnehmen oder Ruhe?“', '„Das sind nur die Hormone.“'],\n['#6f8a4c', 'Sie schläft kaum', 'Harndrang, Tritte und die Suche nach einer bequemen Lage wecken sie oft.', 'Ein zusätzliches Kissen, ein ruhiges Schlafzimmer, morgens Dinge übernehmen.', 'Ihren Mittagsschlaf kommentieren oder stören.'],\n['#c9a227', 'Sie putzt plötzlich alles', 'Viele haben kurz vor der Geburt den Drang, alles vorzubereiten. Man nennt das Nestbautrieb.', 'Mitmachen und die anstrengenden Aufgaben übernehmen.', 'Sagen, dass das doch Zeit hat.'],\n['#7a5c99', 'Sie hat Angst vor der Geburt', 'Ungewissheit und Sorge vor Schmerzen sind sehr verständlich.', 'Zuhören und Fragen für die Hebamme sammeln.', 'Schnell beschwichtigen mit „Wird schon“.'],\n['#3f7d86', 'Sie braucht Abstand', 'Der Körper fühlt sich gerade nicht wie ihr eigener an. Nähe kann zu viel sein.', 'Fragen, welche Berührung angenehm ist.', 'Den Abstand persönlich nehmen.']\n];\nreturn { cards: list.map(([dot, title, why, yes, no], i) => ({ dot, title, why, yes, no, open: this.state.open === i, pick: () => this.setState({ open: this.state.open === i ? -1 : i }) })) };\n}\n}\n", "Geburt": "\nclass Component extends DCLogic {\nrenderVals() {\nconst list = [\n['Es geht los', 'Die Wehen werden langsam regelmäßiger. Diese Phase kann viele Stunden dauern.', 'Wehenabstände notieren, etwas zu essen machen, ruhig bleiben.'],\n['Eröffnung', 'Der Muttermund öffnet sich, die Wehen werden kräftiger.', 'Trinken reichen, Rücken stützen, ihre Wünsche an das Team weitergeben, wenn sie es will.'],\n['Das Baby kommt', 'In der Austreibungsphase schiebt sie mit. Es wird intensiv.', 'Bleib an ihrer Seite und folge der Hebamme. Du darfst auch mal durchatmen.'],\n['Nachgeburt', 'Die Plazenta wird geboren, Mutter und Kind werden versorgt.', 'Frag, ob du die Nabelschnur durchtrennen darfst, falls du das möchtest.'],\n['Ankommen', 'Zeit für Hautkontakt. Kurz nach der Geburt folgt die U1.', 'Wenn sie nicht kann, biete deine Brust zum Kuscheln an.']\n];\nreturn { steps: list.map(([title, what, you], i) => ({ n: i + 1, title, what, you })) };\n}\n}\n", "Termine": "\nclass Component extends DCLogic {\nrenderVals() {\nconst list = [\n['Woche 35 bis 37', 'Abstrich auf B-Streptokokken', 'Wird oft angeboten, teils selbst zu zahlen. Bei Nachweis kann ein Antibiotikum unter der Geburt das Baby schützen.', 'Was bedeutet das Ergebnis für die Geburt?'],\n['Alle zwei Wochen', 'Vorsorge', 'Blutdruck, Urin, Gewicht, Lage und Wachstum. So fallen Probleme wie eine Präeklampsie früh auf.', 'Wie liegt das Kind?'],\n['Wenn angesetzt', 'CTG', 'Zeichnet Herztöne des Kindes und Wehen auf, um zu sehen, wie es dem Kind geht.', 'Ist alles unauffällig?'],\n['Ab dem Termin', 'Engere Kontrollen', 'Nach dem errechneten Termin wird häufiger geschaut, ob das Kind noch gut versorgt ist.', 'Ab wann wird eine Einleitung besprochen?'],\n['3. bis 10. Lebenstag', 'U2 für euer Kind', 'Gründliche Untersuchung von Kopf bis Fuß in der Klinik oder Kinderarztpraxis.', 'Worauf sollen wir zu Hause achten?'],\n['Nach der Geburt', 'Hebamme im Wochenbett', 'Sie schaut nach Heilung, Stillen, Gewicht und Nabel und beantwortet eure Fragen.', 'Wann sollen wir sofort anrufen?']\n];\nreturn { items: list.map(([when, title, why, ask]) => ({ when, title, why, ask })) };\n}\n}\n", "Listen": "\nclass Component extends DCLogic {\nstate = { done: {} };\ncomponentDidMount() {\ntry { const s = JSON.parse(localStorage.getItem('papaya-listen')); if (s) this.setState({ done: s }); } catch (e) {}\n}\nrenderVals() {\nconst lists = [\n['Kliniktasche für sie', ['Mutterpass und Versichertenkarte', 'Ausweis, ggf. Stammbuch oder Urkunden', 'Bequeme Kleidung und Hausschuhe', 'Waschzeug und Still-BH']],\n['Für Baby und dich', ['Babykleidung, Mütze, Decke', 'Babyschale im Auto eingebaut', 'Snacks, Trinken, Ladekabel', 'Wechselshirt für dich']],\n['Besorgen und erledigen', ['Schlafplatz und Wickelplatz', 'Kinderarztpraxis suchen', 'Elternzeit beim Arbeitgeber anmelden', 'Elterngeld-Unterlagen sammeln', 'Unverheiratet: Vaterschaft anerkennen']]\n];\nlet total = 0, count = 0;\nconst groups = lists.map(([name, items]) => ({ name, items: items.map((text) => {\nconst done = !!this.state.done[text];\ntotal++; if (done) count++;\nreturn { text, done, toggle: () => {\nconst next = { ...this.state.done, [text]: !done };\nthis.setState({ done: next });\ntry { localStorage.setItem('papaya-listen', JSON.stringify(next)); } catch (e) {}\n} };\n}) }));\nreturn { groups, status: count + ' von ' + total + ' erledigt', progress: (count / total * 100) + '%' };\n}\n}\n", "Papierkram": "\nclass Component extends DCLogic {\nstate = { land: '', name: '', date: '', months: '2' };\nrenderVals() {\nconst lands = ['Baden-Württemberg', 'Bayern', 'Berlin', 'Brandenburg', 'Bremen', 'Hamburg', 'Hessen', 'Mecklenburg-Vorpommern', 'Niedersachsen', 'Nordrhein-Westfalen', 'Rheinland-Pfalz', 'Saarland', 'Sachsen', 'Sachsen-Anhalt', 'Schleswig-Holstein', 'Thüringen'];\nconst own = ['Bayern', 'Hessen', 'Nordrhein-Westfalen', 'Saarland', 'Sachsen'];\nconst { land, name, date, months } = this.state;\nconst portal = !land ? 'Wähl dein Bundesland, dann zeigen wir dir den Weg zum Online-Antrag.' : own.includes(land) ? land + ' hat einen eigenen Online-Antrag für Elterngeld.' : land + ': Elterngeld-Antrag über mein-elterngeldantrag.de. Je nach Stelle danach unterschreiben und per Post schicken.';\nconst fmt = (ms) => new Date(ms).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });\nconst now = new Date();\nconst earliest = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) + 50 * 86400000;\nconst et = date ? Date.parse(date) : NaN;\nconst late = !!date && et < earliest;\nconst et_ = date ? fmt(et) : '[Termin]';\nconst from = late ? 'ab dem ' + fmt(earliest) : 'ab dem Tag der Geburt (errechneter Termin: ' + et_ + ')';\nconst letter = 'Betreff: Anmeldung von Elternzeit\\n\\nGuten Tag,\\n\\nhiermit melde ich Elternzeit ' + from + ' für die Dauer von ' + (months || '[Zahl]') + ' Monat(en) an.\\n\\nWeitere Elternzeit innerhalb der ersten zwei Jahre ist derzeit nicht geplant.\\n\\nBitte bestätigen Sie mir Beginn und Ende der Elternzeit sowie den Eingang dieser Nachricht in Textform.\\n\\nFreundliche Grüße\\n' + (name || '[Dein Name]');\nreturn { lands, land, name, date, months, portal, late, start: fmt(earliest), letter,\nsetLand: (e) => this.setState({ land: e.target.value }), setName: (e) => this.setState({ name: e.target.value }),\nsetDate: (e) => this.setState({ date: e.target.value }), setMonths: (e) => this.setState({ months: e.target.value }) };\n}\n}\n", "Feedback": "\nclass Component extends DCLogic {\nstate = { rating: '', topic: 'Idee', text: '' };\nrenderVals() {\nconst { rating, topic, text } = this.state;\nconst mail = 'mailto:feedback@example.com?subject=' + encodeURIComponent('Papa’ya Feedback: ' + topic) + '&body=' + encodeURIComponent('Bewertung: ' + (rating || 'keine') + '\\n\\n' + text);\nreturn { topic, text, mail,\nratings: ['Sehr', 'Geht so', 'Wenig'].map((label) => ({ label, active: rating === label, bg: rating === label ? '#b23f1c' : '#ffffff', fg: rating === label ? '#ffffff' : '#9c3516', pick: () => this.setState({ rating: label }) })),\nsetTopic: (e) => this.setState({ topic: e.target.value }), setText: (e) => this.setState({ text: e.target.value }) };\n}\n}\n", "Notfall": "class Component extends DCLogic { state={number:''}; renderVals(){ const number=this.state.number; return {number, tel:'tel:'+number.replace(/[^0-9+]/g,''), setNumber:(e)=>this.setState({number:e.target.value})}; } }"};
+
+const KEEP={Willkommen:1,Main:1,Listen:1,Notfall:1};
+const load=k=>{try{return JSON.parse(localStorage.getItem('papaya-'+k))}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem('papaya-'+k,JSON.stringify(v))}catch(e){}};
+class DCLogic{constructor(){this.props={}}setState(p){Object.assign(this.state,p);if(KEEP[this.name])save(this.name,this.state);draw()}}
+const get=(v,p)=>p.split('.').reduce((o,k)=>o==null?o:o[k],v);
+const HOLE=/^\{\{\s*([\w.$]+)\s*\}\}$/, ALL=/\{\{\s*([\w.$]+)\s*\}\}/g;
+const fill=(s,v)=>s.replace(ALL,(_,p)=>get(v,p)??'');
+function build(node,v){
+  if(node.nodeType===3) return [document.createTextNode(fill(node.nodeValue,v))];
+  if(node.nodeType!==1) return [];
+  const cond=node.getAttribute('data-if'), list=node.getAttribute('data-for');
+  const el=node.cloneNode(false); el._h={}; el._p={};
+  for(const a of [...node.attributes]){
+    const m=a.value.match(HOLE);
+    if(/^on/.test(a.name)){el.removeAttribute(a.name); if(m) el._h[a.name.slice(2)]=get(v,m[1]); continue}
+    if(m&&(a.name==='value'||a.name==='checked')){el.removeAttribute(a.name); el._p[a.name]=get(v,m[1]); continue}
+    if(a.value.includes('{{')) el.setAttribute(a.name,fill(a.value,v));
+  }
+  const kids=vals=>[...node.childNodes].flatMap(c=>build(c,vals));
+  if(cond!==null){ if(get(v,cond)) el.append(...kids(v)) }
+  else if(list!==null){ (get(v,list)||[]).forEach(item=>el.append(...kids({...v,[node.getAttribute('data-as')]:item}))) }
+  else el.append(...kids(v));
+  return [el];
+}
+function bind(el){
+  if(!el._h) return;
+  for(const k in el._h){
+    const text=el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&el.type!=='checkbox');
+    const type=k==='change'&&text?'input':k;
+    el['on'+type]=e=>el._h[k](e);
+  }
+  for(const k in el._p){const val=el._p[k]??''; if(k==='checked') el.checked=!!el._p[k]; else if(el.value!==String(val)) el.value=val}
+}
+function patch(oldP,newKids){
+  newKids.forEach((n,i)=>{
+    const o=oldP.childNodes[i];
+    if(!o){oldP.append(n); walk(n); return}
+    if(o.nodeName!==n.nodeName){o.replaceWith(n); walk(n); return}
+    if(n.nodeType===3){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue; return}
+    for(const a of [...o.attributes]) if(!n.hasAttribute(a.name)) o.removeAttribute(a.name);
+    for(const a of [...n.attributes]) if(o.getAttribute(a.name)!==a.value) o.setAttribute(a.name,a.value);
+    o._h=n._h; o._p=n._p;
+    patch(o,[...n.childNodes]); bind(o);
+  });
+  while(oldP.childNodes.length>newKids.length) oldP.lastChild.remove();
+}
+function walk(n){ if(n.nodeType!==1)return; [...n.children].forEach(walk); bind(n) }
+let cur,logic; const app=document.getElementById('app');
+function draw(){ const t=document.getElementById('t-'+cur).content; const v=logic.renderVals(); patch(app,[...t.childNodes].flatMap(c=>build(c,v))) }
+function route(){
+  let n=location.hash.slice(1);
+  if(!CODES[n]) n=(load('Willkommen')||{}).date?'Main':'Willkommen';
+  cur=n; const C=new Function('DCLogic',CODES[n]+';return Component')(DCLogic);
+  logic=new C(); logic.name=n; logic.state=logic.state||{};
+  if(KEEP[n]) Object.assign(logic.state,load(n)||{});
+  const et=(load('Willkommen')||{}).date;
+  if(n==='Papierkram'&&et) logic.state.date=et;
+  if(n==='Main'&&et){const w=Math.floor((280-Math.round((Date.parse(et)-Date.now())/864e5))/7)+1; logic.state.week=Math.min(40,Math.max(36,w))}
+  app.replaceChildren(); draw();
+  if(logic.componentDidMount) logic.componentDidMount();
+}
+addEventListener('hashchange',route); route();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
